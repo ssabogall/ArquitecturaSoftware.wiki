@@ -1,8 +1,8 @@
-##1.	Logo equipo
+## 1.	Logo equipo
  
 <img width="325" height="236" alt="image" src="https://github.com/user-attachments/assets/4eba81ff-d841-431e-8445-4b4712405e80" />
 
-##2.	Modelo verbal definitivo
+## 2.	Modelo verbal definitivo
 Este proyecto consiste en el desarrollo de una tienda virtual que se llama CELLHUB que va a estar contruida con el framework Laravel(PHP) y su base de datos va a ser MySQL. El objetivo principal es ofrecer a los usuarios intuitiva y útil, en el momento de revisar su próximo teléfono móvil, como vamos a lograr esto, con un estilo elegante y con una estructura confiable que permita explorar y adquirir productos de manera sencilla y segura
 ### Características Principales (El alcance)
 -	Catalogo dinámico de todos los productos: Cada producto cuenta con detalles completos como especificaciones, imágenes, precios y disponibilidad
