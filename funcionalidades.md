@@ -1,4 +1,5 @@
 **FUNCIONALIDADES ADICIONALES**
+
 **1. Mostrar en la home page los 3 productos con la valoración más alta:** se encuentra en HomeController.php líneas 17-35, donde se calcula el top 3 por promedio de reseñas aprobadas.
 
 **2. Implementar una barra de búsqueda en la sección productos (Permite buscar por nombre o marca):** está en MobilePhoneController.php líneas 22-47 donde filtra los productos por nombre o marca usando el parámetro q.
