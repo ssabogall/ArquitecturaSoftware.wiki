@@ -1,5 +1,3 @@
-# Funcionalidades Interesantes
-
 ## 1. 🛒 **Sistema de Carrito Transaccional con Manejo de Inventario**
 
 **Descripción:** Sistema complejo que maneja el carrito en sesión y ejecuta checkout con transacciones ACID, incluyendo validación de stock y rollback automático en caso de errores.
