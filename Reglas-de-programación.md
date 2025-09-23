@@ -117,9 +117,9 @@ public function update(Request $request): RedirectResponse
         'flash.level' => 'success',
     ]);
 }
-
+```
 ### Ejemplo de vista limpia:
-
+```blade
 @extends('layouts.app')
 
 @section('content')
@@ -127,3 +127,4 @@ public function update(Request $request): RedirectResponse
     <h1>{{ __('messages.home_headline') }}</h1>
 </div>
 @endsection
+```
