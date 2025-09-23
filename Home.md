@@ -4,7 +4,8 @@
 -  https://github.com/ssabogall/ArquitecturaSoftware/wiki/Entregable
 
 ### Reglas de programación y guía de estilo
-- [Acceso a las reglas](https://github.com/ssabogall/ArquitecturaSoftware/wiki/Guia-de-programación)
+- [Acceso a la guía](https://github.com/ssabogall/ArquitecturaSoftware/wiki/Guia-de-programación)
+- [Acceso a las reglas](https://github.com/ssabogall/ArquitecturaSoftware/wiki/Reglas-de-programación)
 
 ### Funcionalidades interesantes
 - [4 Funcionalidades](./funcionalidades)
