@@ -68,11 +68,3 @@
     ```php
     $viewData = []
     ```
-
----
-
-**Código Limpio 1**  
-(Sección de ejemplo de código limpio)
-
-**Código Limpio 2**  
-(Sección de ejemplo de código limpio)
