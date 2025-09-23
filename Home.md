@@ -9,6 +9,7 @@
 
 ### Funcionalidades interesantes
 - [4 Funcionalidades](./funcionalidades)
+- [4 Funcionalidades interesantes](https://github.com/ssabogall/ArquitecturaSoftware/wiki/Funcionalidades-interesantes)
 
 ### Evidencia gráfica
 - [Pantallazos de la app](./pantallazos)
