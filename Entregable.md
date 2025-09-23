@@ -31,3 +31,4 @@ o	Almacena la información de productos, usuarios y transacciones, garantizando 
 <img width="921" height="728" alt="image" src="https://github.com/user-attachments/assets/755a1d0e-9fbc-402e-afcd-cea9faf432eb" />
 
 ## 4.	Diagrama de arquitectura
+<img width="1466" height="704" alt="Diagrama_ArquitecturaSoftware drawio" src="https://github.com/user-attachments/assets/5bdff1c2-beb6-4039-b2f5-05dcd73964e7" />
