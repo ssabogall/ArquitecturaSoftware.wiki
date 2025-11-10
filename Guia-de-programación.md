@@ -1,4 +1,4 @@
-# Guía de Programacion
+# Reglas de Programacion
 
 ## 1. Introducción
 Este manual recopila las **reglas esenciales de programación**, **buenas prácticas** y ejemplos aplicados a este proyecto Laravel. Su objetivo es servir como referencia para mantener **coherencia, legibilidad y calidad** en el código.
