@@ -1,70 +1,130 @@
-# Código Limpio
+# Guía de Programacion
 
-## Recomendaciones de código limpio
+## 1. Introducción
+Este manual recopila las **reglas esenciales de programación**, **buenas prácticas** y ejemplos aplicados a este proyecto Laravel. Su objetivo es servir como referencia para mantener **coherencia, legibilidad y calidad** en el código.
 
-1. **Rutas consistentes**  
-   Todas las rutas deben tener el mismo formato. En este caso, usaremos **String-based reference**.
+---
 
-2. **Definición de datos**  
-   No es la mejor práctica definir datos en el controlador. Lo ideal sería obtenerlos desde un modelo o una base de datos.
+## 2. Reglas por Categorías
 
-3. **Estilo de código**  
-   Ejecutar Laravel Pint para corrección de estilo (`./vendor/bin/pint`).
+### 2.1 Rutas
+- **Todas las rutas deben estar asociadas a un controlador.**
+    ```php
+    Route::get('/phones', 'App\Http\Controllers\MobilePhoneController@index')
+         ->name('phones.index');
+    ```
+- **Usar prefijos y `middleware` cuando sea necesario.**
+    ```php
+    Route::middleware(['auth', 'App\Http\Middleware\IsAdmin'])
+         ->prefix('admin')->name('admin.')
+         ->group(base_path('routes/admin.php'));
+    ```
+- **Evitar dobles `backslash` (\\) en las rutas.**
+- **Usar `DELETE` para eliminar recursos, no `POST`.**
 
-4. **Responsabilidad de las rutas**  
-   Las rutas solo deben encargarse de llamar métodos en los controladores. No deben ser funciones ni nada parecido.
+### 2.2 Controladores
+- **Nunca hacer `echo` o imprimir directamente en un controlador.** Toda salida debe pasar por la vista o una respuesta HTTP.
+- **Definir tipos de argumentos y de retorno** en los métodos.
+    ```php
+    public function show(): View { ... }
+    public function update(Request $request): RedirectResponse { ... }
+    ```
+- **No manejar la lógica visual:** los controladores solo deben preparar datos para las vistas.
+- **Delegar validaciones al modelo** para evitar duplicación.
+    ```php
+    User::validateProfile($request);
+    ```
+- **Empaquetar datos para la vista** en un solo arreglo.
+    ```php
+    $viewData = ['user' => Auth::user()];
+    return view('auth.profile', $viewData);
+    ```
 
-5. **Definición de tipos en métodos**  
-   En los métodos se debe definir tipos a los argumentos y de retorno.
-
-6. **Empaquetado de datos**  
-   Se deben empaquetar todos los datos que se envían a la vista en un único arreglo asociativo.
-
-7. **Capa visual**  
-   El controlador NO debe contener o definir elementos de la capa visual de la aplicación.
-
-8. **Uso de texto plano en vistas**  
-   No pasar texto plano en las vistas, utilizar `lang` mediante el sistema `localization` que provee Laravel.
-
-9. **Atributos privados y acceso**  
-   Se deben colocar los atributos privados y usar getters y setters para acceder o modificar los datos. Estos deben crearse en el modelo.
-
-10. **Eager-loading de relaciones**  
-    Si estás cargando una instancia de un modelo y sabes que trabajarás con sus relaciones, puedes elegir **eager-load** una o varias de sus relaciones.
-
-11. **Uso de factories**  
-    Si no se usa una factory, se debe eliminar del modelo.
-
-12. **Comentarios en el modelo**  
-    En el modelo se debe hacer un comentario con los atributos con el siguiente formato:
+### 2.3 Modelos
+- **Documentar los atributos** del modelo.
     ```php
     /**
-     * PRODUCT ATTRIBUTES
-     *
-     * $this->attributes['id'] - int - contains the product primary key (id)
-     * $this->attributes['name'] - string - contains the product name
-     * $this->attributes['price'] - int - contains the product price
-     * $this->comments - Comment[] - contains the associated comments
+     * MOBILE PHONE ATTRIBUTES
+     * $this->attributes['id'] - int - primary key
+     * $this->attributes['name'] - string - phone name
      */
     ```
-
-13. **Importación de clases**  
-    Las clases importadas deben ir al inicio del archivo, luego solo se usa el `use`.
-
-14. **Validaciones en el modelo**  
-    Definir las validaciones en el modelo, no en los controladores, para evitar código duplicado. Se debe crear una función llamada `validate()`.
-
-15. **Uso de ID**  
-    El `id` es de tipo `string`.
-
-16. **Uso de rutas DELETE**  
-    Se recomienda utilizar `DELETE` en la ruta `delete`, en vez de `POST`.
-
-17. **Eliminación de setID()**  
-    Se recomienda no definir `setID()` y se recomienda incluir los getters de `created_at` y `updated_at`.
-
-18. **Pasaje de datos desde controladores**  
-    Desde los controladores, la información a las vistas se debe pasar en arreglos, como sigue:
+- **Usar `getters` y `setters`** para manipular datos.
     ```php
-    $viewData = []
+    $phone->setName('Nuevo Nombre');
+    $name = $phone->getName();
     ```
+- **Las validaciones deben estar dentro del modelo.**
+    ```php
+    public static function validate(Request $request): void { ... }
+    ```
+- **Definir relaciones explícitas** con su tipo de dato.
+    ```php
+    public function reviews(): HasMany { ... }
+    public function specification(): HasOne { ... }
+    ```
+
+### 2.4 Vistas
+- **Todas las vistas deben ser Blade.**
+- **Extender un `layout`** (`layouts.app` o `layouts.admin`).
+    ```blade
+    @extends('layouts.app')
+    ```
+- **Nunca abrir y cerrar etiquetas de PHP (`<?php ?>`)** en las vistas.
+- **Evitar texto plano; usar el helper `lang`** para traducciones.
+    ```blade
+    <h1>{{ __('messages.home_headline') }}</h1>
+    ```
+- **Usar secciones (`@section`) y parciales (`@include`)** para organizar el contenido.
+    ```blade
+    @section('content')
+        @include('phones.partials.card', ['phone' => $phone])
+    @endsection
+    ```
+
+### 2.5 Buenas Prácticas Generales
+- **Ejecutar Laravel Pint** para mantener un estilo de código consistente.
+    ```bash
+    ./vendor/bin/pint
+    ```
+- **Eliminar código no utilizado** (factories, métodos innecesarios, etc.).
+- **Mantener consistencia en los `commits`** con mensajes claros y descriptivos.
+    ```
+    feat: Crear Partial Card
+    fix: Corrección en getPhotoURL
+    refactor: Actualizar CRUD de MobilePhone
+    ```
+- **Usar *eager-loading* de relaciones** cuando se necesiten múltiples asociaciones para evitar consultas N+1.
+- **Usar nombres claros y significativos** en variables, métodos y rutas.
+
+---
+
+## 3. Ejemplos Prácticos
+
+### Ejemplo de Controlador Limpio
+```php
+public function update(Request $request): RedirectResponse
+{
+    User::validateProfile($request);
+
+    $user = Auth::user();
+    $user->setName((string) $request->input('name'));
+    $user->setPhone($request->input('phone'));
+    $user->save();
+
+    return redirect()->route('profile.show')->with([
+        'flash.message_key' => 'messages.profile_updated',
+        'flash.level' => 'success',
+    ]);
+}
+```
+### Ejemplo de vista limpia:
+```blade
+@extends('layouts.app')
+
+@section('content')
+<div class="text-center">
+    <h1>{{ __('messages.home_headline') }}</h1>
+</div>
+@endsection
+```
