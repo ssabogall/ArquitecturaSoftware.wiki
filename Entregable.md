@@ -32,7 +32,5 @@ o	Almacena la información de productos, usuarios y transacciones, garantizando 
 
 ## 4.	Diagrama de arquitectura
 
-## 4. Diagrama de arquitectura
-
 <img src="https://github.com/user-attachments/assets/76ca8dd7-66a8-4422-be0e-f35d14413fb4" alt="Arquitectura de software final drawio" style="max-width:100%; height:auto;" />
 
