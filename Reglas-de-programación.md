@@ -1,27 +1,26 @@
+## 🐘 Guía de Estilo de Código PHP
 
-## 🐘 PHP Code Style Guide
+### **Convenciones de Nomenclatura**
 
-### **Naming Conventions**
-
-- **Functions and Variables:** use `camelCase` format.  
-  Example: `getUserData()`, `userEmail`
-- **Classes:** use `PascalCase` format.  
-  Example: `UserController`, `EmailService`
-- **Constants:** use **ALL_CAPS** with underscores.  
-  Example: `MAX_USERS`, `API_KEY`
-- **Routes:** should be defined in **lowercase**, with functionalities separated by slashes (`/`).  
-  Example: `controller/functionality`, e.g., `item/add`
+- **Funciones y Variables:** deben utilizar el formato `camelCase`.  
+  Ejemplo: `obtenerDatosUsuario()`, `correoUsuario`
+- **Clases:** deben utilizar el formato `PascalCase`.  
+  Ejemplo: `ControladorUsuario`, `ServicioCorreo`
+- **Constantes:** deben escribirse en **MAYÚSCULAS** con guiones bajos.  
+  Ejemplo: `MAX_USUARIOS`, `API_KEY`
+- **Rutas:** deben definirse en **minúsculas**, con las funcionalidades separadas por barras (`/`).  
+  Ejemplo: `controlador/funcionalidad`, por ejemplo `item/agregar`
 
 ---
 
-### **Spacing and Indentation**
+### **Espaciado e Indentación**
 
-The project uses **[Laravel Pint](https://laravel.com/docs/master/pint)** as an automatic PHP code styler.  
-Laravel Pint ensures proper spacing, indentation, and overall consistency according to the **[PSR-12 Coding Standard](https://www.php-fig.org/psr/psr-12/)**.
+El proyecto utiliza **[Laravel Pint](https://laravel.com/docs/master/pint)** como formateador automático de código PHP.  
+Laravel Pint garantiza un espaciado, indentación y consistencia adecuados según el **[Estándar de Codificación PSR-12](https://www.php-fig.org/psr/psr-12/)**.
 
-Before every commit, you **must** run Laravel Pint to format your PHP files.
+Antes de cada commit, es **obligatorio** ejecutar Laravel Pint para asegurar que los archivos PHP estén correctamente formateados.
 
-To execute Laravel Pint, run the following command in your terminal:
+Para ejecutar Laravel Pint, utiliza el siguiente comando en la terminal:
 
 ```bash
 ./vendor/bin/pint
@@ -29,6 +28,6 @@ To execute Laravel Pint, run the following command in your terminal:
 
 ---
 
-### **When to Use Laravel Pint**
+### **Cuándo Usar Laravel Pint**
 
-Laravel Pint should be used **regularly throughout the development process**, ideally **before every commit**, to ensure a consistent and clean code style across the entire project.
+Laravel Pint debe utilizarse **frecuentemente durante el ciclo de desarrollo**, idealmente **antes de cada commit**, para garantizar un estilo de código limpio y consistente en todo el proyecto.
