@@ -28,6 +28,7 @@ o	Almacena la información de productos, usuarios y transacciones, garantizando 
 
 
 ## 3.	Diagrama de clases
+<img width="1002" height="856" alt="Diagrama de clese tienda celulares-Corregido drawio" src="https://github.com/user-attachments/assets/5c6b8190-cc1f-4417-84be-d3a3757c63c3" />
 
 
 ## 4.	Diagrama de arquitectura
